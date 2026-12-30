@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>جمرة · مندي ومشويات على الفحم</title>
+<meta name="description" content="جمرة — مندي ومشويات على الفحم. سفرة كاملة على الطريقة البلدية، أسعار بالجنيه، وطلب على واتساب.">
+<meta name="theme-color" content="#8f2014">
+<link rel="preload" href="img/cloth-d.jpg" as="image" media="(min-width:900px)">
+<link rel="preload" href="img/cloth-m.jpg" as="image" media="(max-width:899px)">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<a class="skip" href="#menu">تخطَّ إلى المنيو</a>
+
+<!-- ============ الطبلية ============ -->
+<section class="stage" id="table" aria-label="سفرة جمرة">
+  <div class="cloth" aria-hidden="true"></div>
+  <div class="light" id="light" aria-hidden="true"></div>
+
+  <div class="stage-head">
+    <a class="brand" href="index.html" aria-label="جمرة — الرئيسية">
+      <span class="brand-name">جمرة</span>
+      <span class="brand-sub">مندي ومشويات على الفحم</span>
+    </a>
+    <div class="head-tools">
+      <div class="views" role="group" aria-label="طريقة عرض السفرة">
+        <button class="pill is-on" data-view="spread" type="button">السفرة كاملة</button>
+        <button class="pill" data-view="single" type="button">طبق واحد</button>
+      </div>
+      <button class="order-pill" id="orderPill" type="button" hidden>
+        <span class="op-count" id="opCount">0</span>
+        <span class="op-total" id="opTotal">0 جنيه</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="tablearea" id="tablearea">
+    <div class="plates" id="plates"></div>
+  </div>
+
+  <aside class="rail" id="rail">
+    <p class="rail-kicker"><span id="railCat">اللحوم</span></p>
+    <h2 class="rail-name" id="railName">مندي لحم</h2>
+    <p class="rail-desc" id="railDesc"></p>
+    <p class="price"><span class="price-cur">جنيه</span><span class="price-num" id="priceNum">380</span></p>
+    <div class="variants" id="variants" role="group" aria-label="الحجم"></div>
+    <button class="btn-add" id="addBtn" type="button"><span>ضيفه للطلب</span><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+  </aside>
+
+  <nav class="cats" id="cats" aria-label="أقسام المنيو"></nav>
+</section>
+
+<!-- ============ الطلب ============ -->
+<div class="drawer-wrap" id="drawerWrap" hidden>
+  <div class="scrim" id="scrim"></div>
+  <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <header class="drawer-head">
+      <h2 id="drawerTitle">طلبك</h2>
+      <button class="icon-btn" id="closeDrawer" type="button" aria-label="اقفل الطلب">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </header>
+    <ul class="cart" id="cartList"></ul>
+    <p class="cart-empty" id="cartEmpty">لسه مفيش حاجة في الطلب. اضغط «ضيفه للطلب» من أي طبق.</p>
+    <div class="drawer-foot">
+      <div class="totals"><span>الإجمالي</span><b id="cartTotal">٠ جنيه</b></div>
+      <a class="btn-wa" id="waOrder" href="https://wa.me/201203974941" target="_blank" rel="noopener">ابعت الطلب على واتساب</a>
+      <button class="btn-ghost" id="clearCart" type="button">امسح الطلب</button>
+    </div>
+  </aside>
+</div>
+
+<!-- ============ المنيو ============ -->
+<main>
+  <section class="menu" id="menu">
+    <header class="sec-head">
+      <p class="eyebrow">المنيو</p>
+      <h2>كل حاجة بنعملها</h2>
+      <p class="sec-sub">أسعار بالجنيه. اللحوم بالكيلو والربع، واللمّات بتتكفي من ٤ لـ ٦ أفراد.</p>
+    </header>
+    <div class="menu-cats" id="menuCats" role="tablist" aria-label="تصفية المنيو"></div>
+    <div class="grid" id="menuGrid"></div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="about-in">
+      <p class="eyebrow">عن جمرة</p>
+      <h2>على الفحم، من غير استعجال</h2>
+      <p>بنشوي على الفحم البلدي، واللحم بياخد وقته. الرز بيتعمل كل يوم طازة، والعيش بيطلع من الفرن قبل ما السفرة تتحرك. مفيش حاجة بتتحضّر قبلها بيوم.</p>
+      <dl class="facts">
+        <div><dt>الميعاد</dt><dd>يوميًا من ١ الضهر لـ ٢ بعد نص الليل</dd></div>
+        <div><dt>المكان</dt><dd>شارع الجمهورية، دمنهور، البحيرة</dd></div>
+        <div><dt>الحجز</dt><dd>لمّات فوق ٦ أفراد، كلمنا قبلها بيوم</dd></div>
+      </dl>
+    </div>
+    <div class="about-art" aria-hidden="true">
+      <div class="art-ring"></div>
+      <div class="art-ring art-ring-2"></div>
+      <img class="art-plate" src="img/plates/17650198.jpg" alt="" width="700" height="700" loading="lazy">
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div>
+      <p class="foot-brand">جمرة<span>®</span></p>
+      <p class="foot-line">مندي ومشويات على الفحم — دمنهور، البحيرة</p>
+    </div>
+    <div class="foot-contact">
+      <a href="tel:+201203974941" class="foot-phone" dir="ltr">0120&#8202;397&#8202;4941</a>
+      <a href="https://wa.me/201203974941" class="foot-wa" target="_blank" rel="noopener">كلمنا على واتساب</a>
+      <a href="reserve.html" class="foot-link">احجز طربيزة</a>
+    </div>
+  </div>
+  <p class="foot-note">© <span id="year">2026</span> جمرة. كل الحقوق محفوظة.</p>
+</footer>
+
+<a class="wa-fab" href="https://wa.me/201203974941" target="_blank" rel="noopener" aria-label="كلمنا على واتساب">
+  <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.6 2 2.2 6.4 2.2 11.84c0 1.74.46 3.44 1.32 4.94L2 22l5.36-1.4a9.83 9.83 0 0 0 4.68 1.19h.01c5.43 0 9.84-4.4 9.84-9.84C21.89 6.4 17.47 2 12.04 2m0 17.93h-.01a8.2 8.2 0 0 1-4.16-1.14l-.3-.18-3.09.81.83-3.02-.19-.31a8.14 8.14 0 0 1-1.25-4.35c0-4.52 3.68-8.2 8.21-8.2a8.16 8.16 0 0 1 8.19 8.2c0 4.53-3.68 8.19-8.23 8.19m4.5-6.13c-.25-.13-1.46-.72-1.68-.8-.23-.09-.39-.13-.55.12-.16.25-.64.8-.79.97-.14.16-.29.18-.54.06a6.7 6.7 0 0 1-1.97-1.22 7.4 7.4 0 0 1-1.36-1.7c-.14-.25-.02-.38.11-.5.11-.12.25-.29.37-.43.13-.15.17-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.55-1.33-.75-1.82-.2-.47-.4-.41-.55-.42h-.47c-.16 0-.42.06-.64.31-.22.25-.84.82-.84 2 0 1.18.86 2.32.98 2.48.12.17 1.7 2.6 4.12 3.64.58.25 1.03.4 1.38.51.58.19 1.11.16 1.53.1.47-.07 1.46-.6 1.66-1.18.21-.58.21-1.07.15-1.18-.06-.1-.22-.16-.47-.29"/></svg>
+  <span>واتساب</span>
+</a>
+
+<script src="app.js"></script>
+</body>
+</html>
